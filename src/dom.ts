@@ -101,7 +101,7 @@ class Registry {
       if (this.view.MutationObserver) {
         this.mutation=new this.view.MutationObserver(records=>this.mutate(records));
         // Observe the style root, including theme ancestors outside an HTMLElement scope.
-        this.mutation.observe(root.nodeType === 1 ? root.getRootNode() : root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style',attribute,'data-radius-root','hidden','dir']});
+        this.mutation.observe(root.nodeType === 1 ? root.getRootNode() : root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','id',attribute,'data-radius-root','data-theme','data-state','data-color-scheme','hidden','dir']});
       }
       this.view.addEventListener('resize',this.invalidate);
       this.doc.fonts?.addEventListener('loadingdone',this.invalidate);
@@ -183,15 +183,16 @@ class Registry {
     const cache=new Map<Element,Read>();
     const get=(e:Element)=>{let r=cache.get(e);if(!r){r=read(e);cache.set(e,r);}return r;};
     const results=new Map<HTMLElement,Radii>();
+    const disabled:Target[]=[];
     const depths=(e:Element)=>{let n=0;for(let p=parent(e);p;p=parent(p))n++;return n;};
     const batch=[...this.dirty].sort((a,b)=>depths(a.element)-depths(b.element));this.dirty.clear();
     for(const t of batch) {
       const e=t.element;
       if(!this.targets.has(e))continue;
+      if(e.getAttribute(attribute)==='off'){disabled.push(t);report(t,'disabled');continue;}
       if(t.written && !inline(e).every((v,i)=>equal(v,t.written![i]))){t.blocked=true;}
       else if(!t.written)t.authored=inline(e);
       if(t.blocked){report(t,'external inline radius edit; ownership relinquished until detach');continue;}
-      if(e.getAttribute(attribute)==='off'){report(t,'disabled');continue;}
       if(!rootContains(this.root,e)){this.track(t,new Set());report(t,'detached');continue;}
       const chain:Element[]=[];for(let p=parent(e);p;p=parent(p))chain.push(p);
       this.track(t,new Set([e,...chain]));
@@ -225,6 +226,7 @@ class Registry {
       } catch {report(t,'invalid radius or inset geometry');}
     }
     // All layout reads above; writes occur only here.
+    for(const t of disabled)this.restore(t);
     for(const [e,r] of results){
       const t=this.targets.get(e)!;
       const epsilon=t.options.epsilon ?? 0.01;
@@ -232,11 +234,11 @@ class Registry {
       corners.forEach((k,i)=>e.style.setProperty(properties[i],r[k].x+'px '+r[k].y+'px'));
       t.written=inline(e);t.expected=r;
       this.authoredMutations.set(e,e.getAttribute('style'));
+      // Verify the effective cascade on the following frame, not during writes.
+      this.mark(t);
     }
   }
-  remove(t:Target){
-    for(const dependent of this.subscriptions.get(t.element) ?? []) if(dependent!==t)this.mark(dependent);
-    this.targets.delete(t.element);this.dirty.delete(t);this.track(t,new Set());owners.delete(t.element);
+  private restore(t:Target){
     if(t.written){
       const current=inline(t.element);
       properties.forEach((p,i)=>{
@@ -245,7 +247,13 @@ class Registry {
         }
       });
       this.authoredMutations.set(t.element,t.element.getAttribute('style'));
+      t.written=undefined;t.expected=undefined;t.blocked=false;
+      for(const dependent of this.subscriptions.get(t.element) ?? []) if(dependent!==t)this.mark(dependent);
     }
+  }
+  remove(t:Target){
+    this.restore(t);
+    this.targets.delete(t.element);this.dirty.delete(t);this.track(t,new Set());owners.delete(t.element);
   }
   release(t:Target){this.remove(t);if(!this.declarative&&!this.targets.size)this.disconnect();}
   disconnect(){

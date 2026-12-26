@@ -56,4 +56,16 @@ test('discovery, hidden targets, shadow roots and percentage normalization',asyn
   await expect(page.locator('#new')).toHaveCSS('border-top-left-radius','40px');
   await page.locator('#new').evaluate(e=>{e.removeAttribute('data-auto-radius');});
   await expect(page.locator('#new')).toHaveCSS('border-top-left-radius','0px');
+  await page.locator('#new').evaluate(e=>{
+    // @ts-expect-error fixture global
+    window.detachManual=window.concentric.attachAutoRadius(e);
+  });
+  await expect(page.locator('#new')).toHaveCSS('border-top-left-radius','40px');
+  await page.locator('#new').evaluate(e=>e.setAttribute('data-auto-radius','off'));
+  await expect(page.locator('#new')).toHaveCSS('border-top-left-radius','0px');
+  await page.locator('#new').evaluate(e=>e.removeAttribute('data-auto-radius'));
+  await expect(page.locator('#new')).toHaveCSS('border-top-left-radius','40px');
+  // @ts-expect-error fixture global
+  await page.evaluate(()=>window.detachManual());
+  await expect(page.locator('#new')).toHaveCSS('border-top-left-radius','0px');
 });
