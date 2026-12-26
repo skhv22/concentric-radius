@@ -13,3 +13,11 @@ One weakly registered runtime per root; shared ResizeObserver and MutationObserv
 ESM-only entries with TypeScript declarations; optional React peer, zero core/runtime dependencies. npm trusted publishing uses short-lived OIDC credentials on GitHub-hosted runners: https://docs.npmjs.com/trusted-publishers/. Publishing is gated by a manually dispatched workflow and an environment. Package registry check on 2026-12-26 returned E404 for concentric-radius; that is not a reservation. Recheck before publishing.
 
 Research on 2026-12-26: CSSWG issue 7707, CSS border overlap spec, MDN rectangle and observer docs, npm trusted publishing docs. Tailwind-centric alternatives include tailwindcss-concentric and Ariakit's frame utilities; their APIs are not the same as DOM geometry measurement. No superiority or search ranking claim.
+
+## Repository setup (maintainer)
+The GitHub connector can write branches and files but does not expose settings mutation. Set description to:
+A geometry-driven CSS border radius engine for modern UI and design systems. Automatically calculates concentric and nested corner radii from parent geometry, padding, borders, and spacing. Reactive, framework-agnostic, and built with TypeScript.
+
+Topics: border-radius, concentric-radius, nested-border-radius, css, typescript, design-system, ui, frontend, react, dom, web-development, responsive-design.
+
+Enable Pages using GitHub Actions and dispatch the Documentation workflow. Once the deployed URL is confirmed add canonical URL, sitemap and robots configuration. Configure the npm environment with a reviewer and npm trusted publisher for skhv22/concentric-radius, workflow release.yml, environment npm; bootstrap the package on npm if needed before using OIDC. Dispatch publication on a matching version tag only after acceptance. No tag or publication has been performed.
