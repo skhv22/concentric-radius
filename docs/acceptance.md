@@ -7,7 +7,7 @@ Verification: [GitHub Actions run 51958579606](https://github.com/skhv22/concent
 - [x] React hydration and Strict Mode in each browser; clean fixture SSR render.
 - [x] Electron 45.8.2 / Chromium 156 renderer smoke. CI uses --no-sandbox solely for the trusted local fixture; production sandbox verification is not claimed.
 - [x] npm pack and clean fixture ESM imports of all four entries. Zero npm audit vulnerabilities in CI.
-- [x] Static docs and playground build; manually exercised playground mode/offset, reviewed generated comparison image.
+- [x] Static docs and playground build; manually exercised playground mode/offset, reviewed generated comparison image. [Pages deployment succeeded](https://github.com/skhv22/concentric-radius/actions/runs/51959040087); [live playground](https://skhv22.github.io/concentric-radius/) verified.
 - [ ] Reviewed automated screenshot regression baselines and wider edge-case validation (RTL, scrolling, reparenting, cascade, iframe).
 - [ ] Comparative pooled/per-node performance and memory analysis.
 - [ ] npm registry release and trusted publisher configuration; separate from source implementation.
