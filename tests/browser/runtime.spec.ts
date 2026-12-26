@@ -33,6 +33,8 @@ test('geometry uses actual edge distances and declines transformed or protruding
   await expect(page.locator('#g')).toHaveCSS('border-top-left-radius','35px 30px');
   await expect(page.locator('#g')).toHaveCSS('border-bottom-right-radius','20px 10px');
   await expect(page.locator('#bad')).toHaveCSS('border-top-left-radius','7px');
+  await page.locator('#bad').evaluate(e=>{e.style.transform='none';e.style.marginLeft='-10px';});
+  await expect(page.locator('#bad')).toHaveCSS('border-top-left-radius','7px');
   await page.locator('#g').evaluate(e=>e.style.left='15px');
   await expect(page.locator('#g')).toHaveCSS('border-top-left-radius','25px 30px');
 });

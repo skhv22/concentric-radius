@@ -62,7 +62,7 @@ function read(e:Element):Read {
   const values = properties.map(p=>resolveCorner(s.getPropertyValue(p),size));
   const radius = values.every(v=>v !== null) ? {tl:values[0]!,tr:values[1]!,br:values[2]!,bl:values[3]!} : null;
   const shape = ['corner-shape','corner-top-left-shape','corner-top-right-shape','corner-bottom-right-shape','corner-bottom-left-shape'].every(p=>{
-    const v=s.getPropertyValue(p);return !v || v.split(/\s+/).every(x=>x === 'round');
+    const v=s.getPropertyValue(p);return !v || v.split(/\s+/).every(x=>x === 'round' || x === 'superellipse(1)');
   });
   const cascade = e.getAnimations?.().some(a=>{
     const effect = a.effect;
