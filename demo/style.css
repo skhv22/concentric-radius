@@ -68,3 +68,7 @@ main > pre code { font-size: .875rem; }
     --input-line: #737e90;
   }
 }
+
+.lab-values { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.lab-values caption { text-align: left; color: var(--muted); padding: 8px 0; }
+.lab-values th, .lab-values td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
