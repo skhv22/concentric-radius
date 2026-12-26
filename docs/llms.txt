@@ -1,0 +1,6 @@
+# Concentric
+> Opt-in TypeScript engine for contextual and geometry-based nested CSS border radii. Development preview, not published.
+
+- [Repository](https://github.com/skhv22/concentric-radius)
+- [Guide and API](guide.html): setup, modes and limitations
+- [Playground](index.html): interactive examples

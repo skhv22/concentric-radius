@@ -1,0 +1,2 @@
+# Contributing as an agent
+Use npm ci; npm run build; npm run lint; npm test; npm run test:browser; npm run test:pack; npm run build:docs. Keep core DOM-free and SSR-safe, preserve physical corner order and global overlap normalization, reject unsupported geometry, and never overwrite unrelated inline styles on cleanup. Keep runtime dependencies zero; React stays optional. Add focused behavioral tests rather than coverage-only tests. Report actual results and do not publish or tag releases without maintainer approval.
