@@ -3,7 +3,7 @@ import {startAutoRadius} from './dist/index.js';
 const $ = id => document.getElementById(id);
 const template = $('example-template');
 const comparison = $('comparison');
-const controls = ['radius', 'padding', 'card-padding', 'offset'].map($).filter(Boolean);
+const controls = ['radius', 'padding', 'card-padding', 'offset', 'minimum'].map($).filter(Boolean);
 const mode = $('mode');
 const choices = [...document.querySelectorAll('[data-target]')];
 const all = $('target-all');
@@ -58,8 +58,13 @@ function update() {
   all.checked = selected.size === choices.length;
   all.indeterminate = selected.size > 0 && !all.checked;
   for (const target of $('derived').querySelectorAll('[data-demo-target]')) {
-    if (selected.has(target.dataset.demoTarget)) target.setAttribute('data-auto-radius', mode.value);
-    else target.removeAttribute('data-auto-radius');
+    if (selected.has(target.dataset.demoTarget)) {
+      target.setAttribute('data-auto-radius', mode.value);
+      target.setAttribute('data-radius-min', $('minimum').value);
+    } else {
+      target.removeAttribute('data-auto-radius');
+      target.removeAttribute('data-radius-min');
+    }
   }
   // Serialize authored markup, not Concentric's computed inline styles.
   const source = template.content.firstElementChild.cloneNode(true);
@@ -68,7 +73,10 @@ function update() {
     if (style) node.setAttribute('style',style.replace(/var\((--demo-[\w-]+)\)/g,(_,name)=>values[name] ?? '0px'));
   }
   for (const target of source.querySelectorAll('[data-demo-target]')) {
-    if (selected.has(target.dataset.demoTarget)) target.setAttribute('data-auto-radius', mode.value);
+    if (selected.has(target.dataset.demoTarget)) {
+      target.setAttribute('data-auto-radius', mode.value);
+      target.setAttribute('data-radius-min', $('minimum').value);
+    }
     target.removeAttribute('data-demo-target');
   }
   for (const node of [source,...source.querySelectorAll('[class]')]) {
