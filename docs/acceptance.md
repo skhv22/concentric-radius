@@ -1,25 +1,27 @@
 # Acceptance checklist — 2026-12-26
 
-Local environment: Linux x86_64, Node 24.24.0, npm 11.21.3, Chromium 158 (headless serverless build), Firefox 162 (Playwright).
+Verification: [GitHub Actions run 51958579606](https://github.com/skhv22/concentric-radius/actions/runs/51958579606), commit 9afb4ee. Local environment Linux x86_64, Node 24.24.0, npm 11.21.3; Chromium 158 and Firefox 162.
 
 - [x] TypeScript build and typecheck, ESLint; npm test (4 focused unit tests).
-- [x] Browser suite: 3/3 Chromium and 3/3 Firefox. Contextual and geometry offsets, nested dependencies, hidden targets, percentage radii, dynamic discovery, shadow DOM, ownership and transformed/outset cases.
-- [ ] WebKit: browser installed but launch blocked by missing libgtk-4-1 and libgraphene-1.0-0. CI installs dependencies.
-- [x] npm pack and clean fixture ESM imports of all four entries; SSR without DOM.
-- [x] Static docs and playground build.
-- [ ] React hydration/Strict Mode and isolated Electron integration.
-- [ ] Reviewed screenshot baseline and wider edge-case validation (RTL, scrolling, reparenting, cascade, iframe).
+- [x] Browser suite: 12/12 across Chromium, Firefox and WebKit in CI. Contextual and geometry offsets, nested dependencies, hidden targets, percentage radii, dynamic discovery, shadow DOM, ownership and transformed/outset cases.
+- [x] React hydration and Strict Mode in each browser; clean fixture SSR render.
+- [x] Electron 45.8.2 / Chromium 156 renderer smoke. CI uses --no-sandbox solely for the trusted local fixture; production sandbox verification is not claimed.
+- [x] npm pack and clean fixture ESM imports of all four entries. Zero npm audit vulnerabilities in CI.
+- [x] Static docs and playground build; manually exercised playground mode/offset, reviewed generated comparison image.
+- [ ] Reviewed automated screenshot regression baselines and wider edge-case validation (RTL, scrolling, reparenting, cascade, iframe).
 - [ ] Comparative pooled/per-node performance and memory analysis.
-- [ ] Published Pages and npm registry release; separate from source implementation.
+- [ ] npm registry release and trusted publisher configuration; separate from source implementation.
+
+CI packed artifact: 15,204 bytes compressed, 59,357 unpacked. Unbundled emitted JS gzip (individual files): core 1,317 B, dom 4,683 B, index 107 B, react 385 B. These are not tree-shaken bundler measurements.
 
 Initial registration benchmark (one run, observe:false, two animation frames, all outputs correct):
 
 | Targets | Elapsed ms |
 | --- | ---: |
-| 10 | 5.2 |
-| 100 | 32.9 |
-| 500 | 32.5 |
-| 1000 | 36.3 |
+| 10 | 7.6 |
+| 100 | 35.2 |
+| 500 | 40.1 |
+| 1000 | 47.9 |
 
 These are frame-inclusive timings, not CPU or FPS measurements. No memory measurements or per-node comparison were made.
 
