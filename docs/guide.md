@@ -38,7 +38,7 @@ Use a single root controller instead if adopting declarative attributes across a
 
 Bootstrap: the [live account card](https://skhv22.github.io/concentric-radius/bootstrap.html) uses Bootstrap 5 CSS and standard cards and form controls. Add `data-auto-radius` to the nested rounded surfaces; avoid `.rounded-*` utilities on these targets because they apply `!important`. For padding mode, place the padding on the rounded source itself rather than an unrounded wrapper such as `.card-body`. Use geometry mode when actual wrapper offsets matter. Bootstrap is needed only for the example, not by the runtime.
 
-See the [plain HTML example](https://skhv22.github.io/concentric-radius/) for the same pattern without a CSS framework.
+See the [plain HTML example](https://skhv22.github.io/concentric-radius/) for the same pattern without a CSS framework. Both examples let you opt the container, form, preferences div, text field and button in or out independently. The outer reference stays fixed; unchecking a target restores its original CSS, and opted-in descendants use the current radius of their nearest source. The markup panel includes only the selected radius attributes.
 
 ## Reactivity and troubleshooting
 

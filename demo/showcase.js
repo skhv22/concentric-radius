@@ -5,19 +5,18 @@ const template = $('example-template');
 const comparison = $('comparison');
 const controls = ['radius', 'padding', 'offset'].map($).filter(Boolean);
 const mode = $('mode');
+const choices = [...document.querySelectorAll('[data-target]')];
+const all = $('target-all');
 
-function mount(id, derived) {
-  const example = template.content.cloneNode(true);
-  if (derived) {
-    for (const target of example.querySelectorAll('[data-demo-target]')) {
-      target.setAttribute('data-auto-radius', mode.value);
-    }
-  }
-  $(id).append(example);
+// Bootstrap's own dark-mode rules also cover native switch appearance.
+const media = window.matchMedia('(prefers-color-scheme: dark)');
+function syncTheme() {
+  document.documentElement.dataset.bsTheme = media.matches ? 'dark' : 'light';
 }
-mount('baseline', false);
-mount('derived', true);
+syncTheme();
+media.addEventListener('change',syncTheme);
 
+for (const id of ['baseline','derived']) $(id).append(template.content.cloneNode(true));
 const controller = startAutoRadius(comparison);
 let frame = 0;
 
@@ -35,9 +34,11 @@ function renderValues() {
   frame = requestAnimationFrame(() => {
     frame = requestAnimationFrame(() => {
       for (const id of ['baseline','derived']) {
-        const panel = $(id).querySelector('[data-demo-target="panel"]');
-        const group = $(id).querySelector('[data-demo-target="group"]');
-        $(id+'-values').textContent = 'Panel: '+describeRadius(panel)+' · Inner group: '+describeRadius(group);
+        for (const target of $(id).querySelectorAll('[data-demo-target]')) {
+          const cell = $(id+'-'+target.dataset.demoTarget);
+          const value = describeRadius(target);
+          if (cell.textContent !== value) cell.textContent = value;
+        }
       }
     });
   });
@@ -51,21 +52,32 @@ function update() {
     '--demo-offset': ($('offset')?.value ?? '0')+'px'
   };
   for (const [property,value] of Object.entries(values)) comparison.style.setProperty(property,value);
+  const selected = new Set(choices.filter(choice => choice.checked).map(choice => choice.dataset.target));
+  all.checked = selected.size === choices.length;
+  all.indeterminate = selected.size > 0 && !all.checked;
   for (const target of $('derived').querySelectorAll('[data-demo-target]')) {
-    target.setAttribute('data-auto-radius', mode.value);
+    if (selected.has(target.dataset.demoTarget)) target.setAttribute('data-auto-radius', mode.value);
+    else target.removeAttribute('data-auto-radius');
   }
   // Serialize authored markup, not Concentric's computed inline styles.
   const source = template.content.firstElementChild.cloneNode(true);
   for (const [property,value] of Object.entries(values)) source.style.setProperty(property,value);
   for (const target of source.querySelectorAll('[data-demo-target]')) {
-    target.setAttribute('data-auto-radius', mode.value);
+    if (selected.has(target.dataset.demoTarget)) target.setAttribute('data-auto-radius', mode.value);
     target.removeAttribute('data-demo-target');
   }
   $('snippet').textContent = source.outerHTML;
   controller.refresh();
   renderValues();
 }
-for (const control of [...controls,mode]) control.addEventListener('input',update);
+for (const control of [...controls,mode,...choices]) control.addEventListener('input',update);
+all.addEventListener('input',()=>{
+  for (const choice of choices) choice.checked = all.checked;
+  update();
+});
+for (const example of comparison.querySelectorAll('form')) {
+  example.addEventListener('submit', event => event.preventDefault());
+}
 window.addEventListener('resize',renderValues);
 $('copy').addEventListener('click',async()=>{
   try {

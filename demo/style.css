@@ -1,13 +1,24 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   font: 16px/1.5 system-ui, sans-serif;
   --ink: #20242b;
   --muted: #656c76;
   --line: #dce0e5;
   --accent: #285dce;
+  --page: #fafafa;
+  --surface: #fff;
+  --panel: #f4f5f7;
+  --frame: #e4e7ec;
+  --frame-line: #bfc6d1;
+  --surface-line: #cdd2db;
+  --input-line: #9da6b6;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--surface);
+  --bs-secondary-color: var(--muted);
+  --bs-border-color: var(--line);
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--ink); }
+body { margin: 0; background: var(--page); color: var(--ink); }
 main { max-width: 1040px; margin: auto; padding: 32px 24px; }
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 20px; }
 .site-header h1 { font-size: 26px; font-weight: 650; letter-spacing: -.045em; margin: 0; line-height: 1.2; }
@@ -24,15 +35,15 @@ a { color: inherit; text-underline-offset: .2em; }
 .controls label { display: block; font-size: 14px; font-weight: 600; }
 .controls output, .demo-controls output { float: right; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .controls input[type=range], .controls select, .demo-controls input[type=range], .demo-controls select { display: block; width: 100%; margin-top: 6px; accent-color: var(--accent); }
-select, button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; color: inherit; background: #fff; }
+select, button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; color: inherit; background: var(--surface); }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.stage { min-height: 320px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 26px; background: #f5f6f7; }
+.stage { min-height: 320px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 26px; background: var(--panel); }
 #parent { width: min(100%,360px); height: 260px; background: #d5dce7; border: solid #8a98ad; display: flex; }
 #child { background: #536884; flex: 1; padding: 12px; display: grid; place-items: stretch; color: white; min-width: 0; }
-#inner { background: #eef2f6; color: var(--ink); display: grid; place-items: center; }
+#inner { background: var(--surface); color: var(--ink); display: grid; place-items: center; }
 #inner[hidden] { display: none; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f6f7f8; border: 1px solid var(--line); padding: 16px; border-radius: 6px; font-size: .85rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); border: 1px solid var(--line); padding: 16px; border-radius: 6px; font-size: .85rem; }
 main > pre, main > p, main > ul { max-width: 80ch; }
 main > h2 { margin-top: 2rem; }
 main > pre code { font-size: .875rem; }
@@ -40,4 +51,20 @@ main > pre code { font-size: .875rem; }
   main { padding: 24px 16px; }
   .layout { grid-template-columns: 1fr; }
   .demo-nav { margin-bottom: 24px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #edf0f5;
+    --muted: #a7afbc;
+    --line: #39414d;
+    --accent: #91b4ff;
+    --page: #17191d;
+    --surface: #252930;
+    --panel: #1d2026;
+    --frame: #363e4a;
+    --frame-line: #657185;
+    --surface-line: #505a69;
+    --input-line: #737e90;
+  }
 }

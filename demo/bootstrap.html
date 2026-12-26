@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Bootstrap nested card example — Concentric</title>
   <meta name="description" content="Compare fixed and automatically derived border radii in real Bootstrap card layouts.">
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
@@ -10,7 +11,7 @@
   <link rel="stylesheet" href="showcase.css">
 </head>
 <body>
-  <main class="site-shell">
+  <main class="site-shell showcase-shell">
     <header class="site-header">
       <h1>Concentric</h1>
       <nav aria-label="Project"><a href="guide.html">Documentation</a><a href="https://github.com/skhv22/concentric-radius">GitHub</a></nav>
@@ -20,20 +21,48 @@
     </nav>
     <div class="example-heading">
       <h2>Bootstrap account card</h2>
-      <p>Real Bootstrap 5 cards and form controls. Add an offset to see how measured geometry differs from contextual padding.</p>
+      <p>Choose which Bootstrap components Concentric rounds automatically.</p>
     </div>
-    <section class="demo-controls" aria-label="Example controls">
-      <label for="radius">Outer radius <output id="radius-value" for="radius">36px</output><input id="radius" type="range" min="0" max="60" value="36"></label>
-      <label for="padding">Outer padding <output id="padding-value" for="padding">16px</output><input id="padding" type="range" min="0" max="32" value="16"></label>
+    <div class="playground-layout">
+    <aside class="playground-controls" aria-label="Playground controls">
+      <h3>Layout</h3>
+      <div class="demo-controls">
+      <label for="radius">Outer radius <output id="radius-value" for="radius">48px</output><input id="radius" type="range" min="0" max="72" value="48"></label>
+      <label for="padding">Outer padding <output id="padding-value" for="padding">12px</output><input id="padding" type="range" min="0" max="32" value="12"></label>
       <label for="offset">Left offset <output id="offset-value" for="offset">0px</output><input id="offset" type="range" min="0" max="28" value="0"></label>
       <label for="mode">Mode<select id="mode"><option value="padding">Padding</option><option value="geometry">Geometry</option></select></label>
-    </section>
+      </div>
+      <fieldset class="target-controls">
+        <legend>Apply Concentric to</legend>
+        <label class="all-targets"><input id="target-all" type="checkbox" checked> All elements</label>
+        <label><input id="target-panel" type="checkbox" data-target="panel" checked> <span>Container <code>&lt;div&gt;</code></span></label>
+        <label><input id="target-form" type="checkbox" data-target="form" checked> <span>Form <code>&lt;form&gt;</code></span></label>
+        <label><input id="target-group" type="checkbox" data-target="group" checked> <span>Preferences <code>&lt;div&gt;</code></span></label>
+        <label><input id="target-input" type="checkbox" data-target="input" checked> <span>Text field <code>&lt;input&gt;</code></span></label>
+        <label><input id="target-button" type="checkbox" data-target="button" checked> <span>Button <code>&lt;button&gt;</code></span></label>
+      </fieldset>
+      <p class="reference-note">The outer frame is the reference radius.</p>
+    </aside>
+    <div class="playground-preview">
     <div class="comparison-grid" id="comparison">
-      <section class="comparison-column" aria-label="Fixed radii example"><h3>Fixed radii</h3><div id="baseline"></div><p class="values" id="baseline-values" aria-live="polite"></p></section>
-      <section class="comparison-column" aria-label="Concentric example"><h3>With Concentric</h3><div id="derived"></div><p class="values" id="derived-values" aria-live="polite"></p></section>
+      <section class="comparison-column" aria-label="Fixed radii example"><h3>Original CSS</h3><div id="baseline"></div></section>
+      <section class="comparison-column" aria-label="Concentric example"><h3>With Concentric</h3><div id="derived"></div></section>
     </div>
-    <details class="markup-details"><summary>HTML example</summary><div class="code-toolbar"><p>Relevant markup from the live example. Uses Bootstrap and <a href="showcase.css">showcase.css</a>.</p><button id="copy" type="button">Copy HTML</button></div><pre id="snippet"></pre><span id="copy-status" role="status"></span></details>
+    <table class="radius-table">
+      <caption>Computed border radii</caption>
+      <thead><tr><th scope="col">Element</th><th scope="col">Original</th><th scope="col">Concentric</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Container</th><td id="baseline-panel"></td><td id="derived-panel"></td></tr>
+        <tr><th scope="row">Form</th><td id="baseline-form"></td><td id="derived-form"></td></tr>
+        <tr><th scope="row">Preferences</th><td id="baseline-group"></td><td id="derived-group"></td></tr>
+        <tr><th scope="row">Text field</th><td id="baseline-input"></td><td id="derived-input"></td></tr>
+        <tr><th scope="row">Button</th><td id="baseline-button"></td><td id="derived-button"></td></tr>
+      </tbody>
+    </table>
+    <details class="markup-details"><summary>HTML example</summary><div class="code-toolbar"><p>Selected attributes and markup. Styles: Bootstrap, <a href="style.css">base</a> and <a href="showcase.css">example</a>.</p><button id="copy" type="button">Copy HTML</button></div><pre id="snippet"></pre><span id="copy-status" role="status"></span></details>
     <p class="framework-note">Bootstrap's <code>.rounded-*</code> utilities use <code>!important</code>. Apply Concentric to elements without those overrides, as in this example.</p>
+    </div>
+    </div>
     <template id="example-template">
       <article class="card example-frame bootstrap-frame" data-radius-root>
         <div class="card example-surface bootstrap-surface" data-demo-target="panel" data-radius-root>
@@ -42,14 +71,17 @@
               <div class="account-avatar" aria-hidden="true">JD</div>
               <div><h4 class="h6 mb-1">Jamie Davis</h4><p class="text-body-secondary small mb-0">Personal account</p></div>
             </div>
-            <label class="form-label w-100">Email address<input type="email" class="form-control mt-1" value="jamie@example.com" autocomplete="off"></label>
-            <div class="card example-inner bootstrap-group" data-demo-target="group">
+            <form class="example-form" data-demo-target="form" data-radius-root>
+            <label class="form-label w-100">Email address<input data-demo-target="input" type="email" class="form-control mt-1" value="jamie@example.com" autocomplete="off"></label>
+            <div class="card example-inner bootstrap-group" data-demo-target="group" data-radius-root>
               <div class="card-body">
                 <h5 class="h6 mb-2">Email preferences</h5>
                 <label class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><span class="form-check-label">Product updates</span></label>
                 <label class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox"><span class="form-check-label">Weekly summary</span></label>
               </div>
             </div>
+            <button type="reset" class="btn example-button" data-demo-target="button">Reset settings</button>
+            </form>
           </div>
         </div>
       </article>

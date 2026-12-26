@@ -1,56 +1,86 @@
 import {expect, test} from '@playwright/test';
 
-test('plain HTML settings panel derives nested radii when controls change', async ({page}) => {
+test('plain HTML selects real targets independently and restores authored radii', async ({page}) => {
+  await page.emulateMedia({colorScheme:'dark'});
   await page.goto('/site/index.html');
-  const fixed = page.locator('#baseline [data-demo-target="panel"]');
-  const panel = page.locator('#derived [data-demo-target="panel"]');
-  const inner = page.locator('#derived [data-demo-target="group"]');
-  await expect(fixed).toHaveCSS('border-top-left-radius','36px');
-  await expect(panel).toHaveCSS('border-top-left-radius','19px');
-  await expect(inner).toHaveCSS('border-top-left-radius','6px');
-  await expect(page.locator('#derived-values')).toContainText('Panel: 19px');
+  const target = (key: string) => page.locator('#derived [data-demo-target="'+key+'"]');
+  const baseline = (key: string) => page.locator('#baseline [data-demo-target="'+key+'"]');
+  const radius = 'border-top-left-radius';
+  await expect(target('panel')).toHaveCSS(radius,'35px');
+  await expect(target('form')).toHaveCSS(radius,'22px');
+  await expect(target('group')).toHaveCSS(radius,'11px');
+  await expect(target('input')).toHaveCSS(radius,'11px');
+  await expect(target('button')).toHaveCSS(radius,'11px');
+  await expect(page.locator('#derived-input')).toHaveText('11px');
+  await expect(baseline('panel')).toHaveCSS(radius,'48px');
+  await expect(page.locator('.site-header nav')).toHaveCSS('display','flex');
+  await expect(target('panel')).toHaveCSS('background-color','rgb(37, 41, 48)');
+  await expect(target('panel')).toHaveCSS('color','rgb(237, 240, 245)');
 
+  await page.locator('#target-input').uncheck();
+  await expect(target('input')).toHaveCSS(radius,'6px');
+  await expect(target('button')).toHaveCSS(radius,'11px');
+  await expect(page.locator('#target-all')).toHaveJSProperty('indeterminate',true);
+  await page.locator('#target-form').uncheck();
+  await expect(target('form')).toHaveCSS(radius,'16px');
+  await expect(target('group')).toHaveCSS(radius,'5px');
+  await page.locator('#target-all').check();
+  await expect(target('form')).toHaveCSS(radius,'22px');
+  await page.locator('#target-all').uncheck();
+  await expect(page.locator('#derived [data-auto-radius]')).toHaveCount(0);
+  for (const [key,value] of Object.entries({panel:'48px',form:'16px',group:'14px',input:'6px',button:'6px'})) {
+    await expect(target(key)).toHaveCSS(radius,value);
+    await expect(baseline(key)).toHaveCSS(radius,value);
+  }
+  await page.locator('#target-panel').check();
+  await expect(target('panel')).toHaveCSS(radius,'35px');
+  await expect(page.locator('#derived [data-auto-radius]')).toHaveCount(1);
+  await expect(page.locator('#snippet')).toContainText('data-auto-radius="padding"');
+  expect((await page.locator('#snippet').textContent())?.match(/data-auto-radius=/g)).toHaveLength(1);
+  await page.locator('#target-all').check();
   await page.locator('#radius').fill('44');
   await page.locator('#padding').fill('20');
-  await expect(fixed).toHaveCSS('border-top-left-radius','44px');
-  await expect(panel).toHaveCSS('border-top-left-radius','23px');
-  await expect(inner).toHaveCSS('border-top-left-radius','10px');
-
-  // A square source must not fall through to a more distant rounded ancestor.
+  await expect(target('panel')).toHaveCSS(radius,'23px');
+  await expect(target('form')).toHaveCSS(radius,'10px');
   await page.locator('#radius').fill('0');
-  await expect(panel).toHaveCSS('border-top-left-radius','0px');
-  await expect(inner).toHaveCSS('border-top-left-radius','0px');
+  await expect(target('panel')).toHaveCSS(radius,'0px');
+  await expect(target('input')).toHaveCSS(radius,'0px');
   await page.locator('#radius').fill('44');
   await page.setViewportSize({width:390,height:844});
-  await expect(panel).toHaveCSS('border-top-left-radius','23px');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.locator('#derived').getByRole('checkbox',{name:/Auto backup/}).uncheck();
-  await expect(panel).toHaveCSS('border-top-left-radius','23px');
+  await page.locator('#derived').getByRole('button',{name:'Reset settings'}).click();
+  await expect(page.locator('#derived').getByRole('checkbox',{name:/Auto backup/})).toBeChecked();
 });
 
-test('Bootstrap card uses its real CSS and measures asymmetric offsets without modifying baseline', async ({page}) => {
+test('Bootstrap cards use actual CSS, geometric offsets and independent target controls', async ({page}) => {
+  await page.emulateMedia({colorScheme:'light'});
   await page.goto('/site/bootstrap.html');
-  const fixed = page.locator('#baseline [data-demo-target="panel"]');
   const panel = page.locator('#derived [data-demo-target="panel"]');
-  const group = page.locator('#derived [data-demo-target="group"]');
-  await expect(panel).toHaveCSS('display','flex'); // Bootstrap's .card
-  await expect(panel).toHaveCSS('border-top-left-radius','19px');
-  await expect(group).toHaveCSS('border-top-left-radius','6px');
-
+  const input = page.locator('#derived [data-demo-target="input"]');
+  const form = page.locator('#derived [data-demo-target="form"]');
+  await expect(panel).toHaveCSS('display','flex');
+  await expect(panel).toHaveCSS('border-top-left-radius','35px');
+  await expect(input).toHaveCSS('border-top-left-radius','11px');
   await page.locator('#offset').fill('8');
-  await expect(panel).toHaveCSS('border-top-left-radius','19px');
+  await expect(panel).toHaveCSS('border-top-left-radius','35px');
   await page.locator('#mode').selectOption('geometry');
-  await expect(panel).toHaveCSS('border-top-left-radius','11px 19px');
-  await expect(panel).toHaveCSS('border-top-right-radius','19px');
-  await expect(group).toHaveCSS('border-top-left-radius','0px');
-  await expect(fixed).toHaveCSS('border-top-left-radius','36px');
-
+  await expect(panel).toHaveCSS('border-top-left-radius','27px 35px');
+  await expect(panel).toHaveCSS('border-top-right-radius','35px');
+  await expect(form).toHaveCSS('border-top-left-radius','0px');
+  await expect(page.locator('#baseline [data-demo-target="panel"]')).toHaveCSS('border-top-left-radius','48px');
   await page.locator('#mode').selectOption('padding');
-  await expect(panel).toHaveCSS('border-top-left-radius','19px');
-  await expect(group).toHaveCSS('border-top-left-radius','6px');
-  await page.locator('#derived').getByRole('checkbox',{name:'Product updates'}).uncheck();
-  await expect(panel).toHaveCSS('border-top-left-radius','19px');
+  await expect(form).toHaveCSS('border-top-left-radius','22px');
+  await page.locator('#target-panel').uncheck();
+  await expect(panel).toHaveCSS('border-top-left-radius','48px');
+  await expect(form).toHaveCSS('border-top-left-radius','35px');
+  await page.locator('#target-panel').check();
+  await expect(form).toHaveCSS('border-top-left-radius','22px');
+  await page.emulateMedia({colorScheme:'dark'});
+  await expect(panel).toHaveCSS('background-color','rgb(37, 41, 48)');
+  await expect(input).toHaveCSS('color','rgb(237, 240, 245)');
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await expect(panel).toHaveCSS('border-top-left-radius','19px');
+  await page.locator('#derived').getByRole('checkbox',{name:'Product updates'}).uncheck();
+  await expect(panel).toHaveCSS('border-top-left-radius','35px');
 });
