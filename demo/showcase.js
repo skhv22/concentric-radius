@@ -3,7 +3,7 @@ import {startAutoRadius} from './dist/index.js';
 const $ = id => document.getElementById(id);
 const template = $('example-template');
 const comparison = $('comparison');
-const controls = ['radius', 'padding', 'offset'].map($).filter(Boolean);
+const controls = ['radius', 'padding', 'card-padding', 'offset'].map($).filter(Boolean);
 const mode = $('mode');
 const choices = [...document.querySelectorAll('[data-target]')];
 const all = $('target-all');
@@ -19,6 +19,7 @@ media.addEventListener('change',syncTheme);
 for (const id of ['baseline','derived']) $(id).append(template.content.cloneNode(true));
 const controller = startAutoRadius(comparison);
 let frame = 0;
+let sourceCode = '';
 
 function describeRadius(element) {
   const style = getComputedStyle(element);
@@ -49,6 +50,7 @@ function update() {
   const values = {
     '--demo-radius': $('radius').value+'px',
     '--demo-padding': $('padding').value+'px',
+    '--demo-card-padding': $('card-padding').value+'px',
     '--demo-offset': ($('offset')?.value ?? '0')+'px'
   };
   for (const [property,value] of Object.entries(values)) comparison.style.setProperty(property,value);
@@ -61,12 +63,22 @@ function update() {
   }
   // Serialize authored markup, not Concentric's computed inline styles.
   const source = template.content.firstElementChild.cloneNode(true);
-  for (const [property,value] of Object.entries(values)) source.style.setProperty(property,value);
+  for (const node of [source,...source.querySelectorAll('[style]')]) {
+    const style = node.getAttribute('style');
+    if (style) node.setAttribute('style',style.replace(/var\((--demo-[\w-]+)\)/g,(_,name)=>values[name] ?? '0px'));
+  }
   for (const target of source.querySelectorAll('[data-demo-target]')) {
     if (selected.has(target.dataset.demoTarget)) target.setAttribute('data-auto-radius', mode.value);
     target.removeAttribute('data-demo-target');
   }
-  $('snippet').textContent = source.outerHTML;
+  for (const node of [source,...source.querySelectorAll('[class]')]) {
+    for (const name of [...node.classList]) {
+      if (name.startsWith('example-') || name === 'bootstrap-surface' || name === 'bootstrap-group') node.classList.remove(name);
+    }
+  }
+  const markup = source.outerHTML;
+  const indent = markup.match(/\n([ \t]*)<\/article>$/)?.[1] ?? '';
+  sourceCode = indent ? markup.split('\n').map(line=>line.startsWith(indent)?line.slice(indent.length):line).join('\n') : markup;
   controller.refresh();
   renderValues();
 }
@@ -79,12 +91,7 @@ for (const example of comparison.querySelectorAll('form')) {
   example.addEventListener('submit', event => event.preventDefault());
 }
 window.addEventListener('resize',renderValues);
-$('copy').addEventListener('click',async()=>{
-  try {
-    await navigator.clipboard.writeText($('snippet').textContent);
-    $('copy-status').textContent='Copied';
-  } catch {
-    $('copy-status').textContent='Select and copy the markup manually.';
-  }
+$('edit-code').addEventListener('click',()=>{
+  try { sessionStorage.setItem('concentric-demo-html',sourceCode); } catch { /* Editor has a default example. */ }
 });
 update();

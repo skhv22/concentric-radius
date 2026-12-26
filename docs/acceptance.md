@@ -32,3 +32,5 @@ Commands: npm run typecheck; npm run lint; npm test; npm run test:pack; npm run 
 Two additional browser scenarios exercise the built Pages output: nested plain HTML settings (radius and padding changes, zero-radius boundary, interactive checkbox and mobile layout) and actual Bootstrap 5 cards (contextual vs. geometric offset, baseline isolation, switches and mobile layout). Both passed locally in Chromium and Firefox. The CI browser matrix also runs these scenarios.
 
 The playground controls now cover individual target opt-in/out, all-target removal and restoration, recalculation of descendants, copied markup, light/dark styling and real form reset. Verified the same two scenarios in Chromium and Firefox, with desktop and mobile visual review.
+
+The Bootstrap demo is now the sole UI showcase. The two browser scenarios cover independent card padding, selected target transfer into the HTML editor, live custom CSS and markup, comparison with the engine disabled, reset, and removal of scripts, navigation metadata and external resource attributes in the sandboxed preview. Chromium and Firefox verified locally.

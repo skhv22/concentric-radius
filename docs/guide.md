@@ -36,9 +36,21 @@ function Save() {
 ```
 Use a single root controller instead if adopting declarative attributes across an app. React portals use physical ancestry. Vue/Svelte/vanilla: initialize a controller after mount and disconnect on unmount, or use attachAutoRadius on a populated element ref. Tailwind utilities can supply parent border radius/padding; there is no Tailwind, Vue or Svelte adapter. Electron renderer uses the same browser entry; actual Electron verification is separate.
 
-Bootstrap: the [live account card](https://skhv22.github.io/concentric-radius/bootstrap.html) uses Bootstrap 5 CSS and standard cards and form controls. Add `data-auto-radius` to the nested rounded surfaces; avoid `.rounded-*` utilities on these targets because they apply `!important`. For padding mode, place the padding on the rounded source itself rather than an unrounded wrapper such as `.card-body`. Use geometry mode when actual wrapper offsets matter. Bootstrap is needed only for the example, not by the runtime.
+Bootstrap: the [live account card](https://skhv22.github.io/concentric-radius/) uses Bootstrap 5 CSS and standard cards and form controls. Add `data-auto-radius` to the nested rounded surfaces; avoid `.rounded-*` utilities on these targets because they apply `!important`. For padding mode, place the padding on the rounded source itself rather than an unrounded wrapper such as `.card-body`. Use geometry mode when actual wrapper offsets matter. Bootstrap is needed only for the example, not by the runtime.
 
-See the [plain HTML example](https://skhv22.github.io/concentric-radius/) for the same pattern without a CSS framework. Both examples let you opt the container, form, preferences div, text field and button in or out independently. The outer reference stays fixed; unchecking a target restores its original CSS, and opted-in descendants use the current radius of their nearest source. The markup panel includes only the selected radius attributes.
+The demo independently adjusts the outer source and inner card padding, offset, and target selection. Unchecking a target restores its original CSS; opted-in descendants use the current radius of their nearest source. Open the current markup in the [editable playground](https://skhv22.github.io/concentric-radius/playground.html), or paste your own HTML and inline CSS. Bootstrap CSS and Concentric are already loaded in the isolated preview. Use the Concentric checkbox to compare original and derived styles. The editor supports HTML fragments and inline CSS, not scripts, external stylesheets or remote assets.
+
+### Declarative attributes
+
+| Attribute | Purpose |
+| --- | --- |
+| `data-auto-radius` | Opt in; default contextual padding mode |
+| `data-auto-radius="padding"` | Explicit contextual padding mode |
+| `data-auto-radius="geometry"` | Measured border-box edge distances |
+| `data-radius-root` | Stop source discovery at this ancestor, including square sources |
+| `data-auto-radius="off"` | Exclude an element from declarative discovery |
+
+Options such as `minRadius` and an explicit `source` are JavaScript API options, not HTML attributes.
 
 ## Reactivity and troubleshooting
 
