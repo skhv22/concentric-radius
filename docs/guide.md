@@ -50,7 +50,9 @@ The demo independently adjusts the outer source and inner card padding, offset, 
 | `data-radius-root` | Stop source discovery at this ancestor, including square sources |
 | `data-auto-radius="off"` | Exclude an element from declarative discovery |
 
-Options such as `minRadius` and an explicit `source` are JavaScript API options, not HTML attributes.
+| `data-radius-min="8"` | Per-element minimum radius in CSS pixels; overrides the API minimum. Zero restores strict geometry. |
+
+An explicit source remains a JavaScript API option. A minimum is a design constraint, not exact concentricity. Use component-specific design tokens (for example 8px for controls and 12px for cards), or zero for intentionally square corners. CSS overlap normalization may reduce the requested minimum on very small boxes. Avoid opting pills, avatars and joined controls into a uniform minimum unless intended. Invalid minimum attributes are reported in debug mode and the last owned or authored radius is retained.
 
 ## Reactivity and troubleshooting
 
