@@ -1,6 +1,8 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,sep} from 'node:path';
+import {build} from 'esbuild';
+await build({entryPoints:['tests/browser/react-fixture.ts'],bundle:true,format:'esm',outfile:'tests/browser/.generated/react.js',define:{'process.env.NODE_ENV':'"development"'}});
 const root=process.cwd();
 createServer(async(req,res)=>{
   try{
