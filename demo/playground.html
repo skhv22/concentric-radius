@@ -33,9 +33,12 @@
     <section class="cheatsheet" aria-labelledby="cheatsheet-title">
       <h3 id="cheatsheet-title">Attribute reference</h3>
       <dl>
-        <div><dt><code>data-auto-radius</code><button type="button" data-copy="data-auto-radius" aria-label="Copy data-auto-radius">Copy</button></dt><dd>Enable automatic radius using the nearest rounded ancestor's padding and border.</dd></div>
+        <div><dt><code>data-auto-radius</code><button type="button" data-copy="data-auto-radius" aria-label="Copy data-auto-radius">Copy</button></dt><dd>Enable adaptive radius using the nearest rounded ancestor; exhausted corners fall back to original CSS.</dd></div>
         <div><dt><code>data-auto-radius="padding"</code><button type="button" data-copy='data-auto-radius="padding"' aria-label="Copy padding attribute">Copy</button></dt><dd>Explicitly use contextual padding mode (the default).</dd></div>
         <div><dt><code>data-auto-radius="geometry"</code><button type="button" data-copy='data-auto-radius="geometry"' aria-label="Copy geometry attribute">Copy</button></dt><dd>Calculate from measured edge distances, including margins and offsets.</dd></div>
+        <div><dt><code>data-radius-strategy="strict"</code><button type="button" data-copy='data-radius-strategy="strict"'>Copy</button></dt><dd>Use exact geometry, including square corners.</dd></div>
+        <div><dt><code>data-radius-strategy="preserve"</code><button type="button" data-copy='data-radius-strategy="preserve"'>Copy</button></dt><dd>Keep authored CSS radii.</dd></div>
+        <div><dt><code>data-radius-min="8"</code><button type="button" data-copy='data-radius-min="8"'>Copy</button></dt><dd>Optional minimum in CSS pixels.</dd></div>
         <div><dt><code>data-radius-root</code><button type="button" data-copy="data-radius-root" aria-label="Copy data-radius-root">Copy</button></dt><dd>Mark an ancestor as the radius source, even if its radius is zero.</dd></div>
         <div><dt><code>data-auto-radius="off"</code><button type="button" data-copy='data-auto-radius="off"' aria-label="Copy off attribute">Copy</button></dt><dd>Exclude an element from declarative discovery.</dd></div>
       </dl>
