@@ -3,4 +3,6 @@
 
 - [Repository](https://github.com/skhv22/concentric-radius)
 - [Guide and API](guide.html): setup, modes and limitations
-- [Playground](index.html): interactive examples
+- [Plain HTML](index.html): interactive nested workspace settings
+- [Bootstrap](bootstrap.html): interactive Bootstrap 5 account cards
+- [Geometry lab](lab.html): individual corner and offset controls

@@ -26,3 +26,7 @@ Initial registration benchmark (one run, observe:false, two animation frames, al
 These are frame-inclusive timings, not CPU or FPS measurements. No memory measurements or per-node comparison were made.
 
 Commands: npm run typecheck; npm run lint; npm test; npm run test:pack; npm run build:docs; CHROMIUM_PATH=/tmp/chromium npm run test:browser; npx playwright test --project=firefox; CHROMIUM_PATH=/tmp/chromium npm run benchmark. For standard installations omit CHROMIUM_PATH and install browsers with npx playwright install --with-deps.
+
+## Playground integration
+
+Two additional browser scenarios exercise the built Pages output: nested plain HTML settings (radius and padding changes, zero-radius boundary, interactive checkbox and mobile layout) and actual Bootstrap 5 cards (contextual vs. geometric offset, baseline isolation, switches and mobile layout). Both passed locally in Chromium and Firefox. The CI browser matrix also runs these scenarios.

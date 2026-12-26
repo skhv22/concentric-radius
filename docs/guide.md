@@ -36,6 +36,10 @@ function Save() {
 ```
 Use a single root controller instead if adopting declarative attributes across an app. React portals use physical ancestry. Vue/Svelte/vanilla: initialize a controller after mount and disconnect on unmount, or use attachAutoRadius on a populated element ref. Tailwind utilities can supply parent border radius/padding; there is no Tailwind, Vue or Svelte adapter. Electron renderer uses the same browser entry; actual Electron verification is separate.
 
+Bootstrap: the [live account card](https://skhv22.github.io/concentric-radius/bootstrap.html) uses Bootstrap 5 CSS and standard cards and form controls. Add `data-auto-radius` to the nested rounded surfaces; avoid `.rounded-*` utilities on these targets because they apply `!important`. For padding mode, place the padding on the rounded source itself rather than an unrounded wrapper such as `.card-body`. Use geometry mode when actual wrapper offsets matter. Bootstrap is needed only for the example, not by the runtime.
+
+See the [plain HTML example](https://skhv22.github.io/concentric-radius/) for the same pattern without a CSS framework.
+
 ## Reactivity and troubleshooting
 
 ResizeObserver tracks border-box sizes; MutationObserver watches class/style/hidden/dir and radius data attributes, discovers new subtrees and unregisters removed targets. Window resize, font load, scroll in geometry mode and animation/transition end events schedule another frame. No polling. CSSOM edits, hover/focus, sibling repositioning, unobserved ancestor/shadow host changes, arbitrary CSS animations or media/container queries without a size change may require controller.refresh(). It schedules rather than synchronously measures.
