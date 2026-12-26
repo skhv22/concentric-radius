@@ -1,0 +1,85 @@
+{
+  "name": "concentric-radius",
+  "version": "0.1.0",
+  "description": "A geometry-driven CSS border radius engine for modern UI and design systems.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skhv22/concentric-radius.git"
+  },
+  "homepage": "https://github.com/skhv22/concentric-radius#readme",
+  "bugs": {
+    "url": "https://github.com/skhv22/concentric-radius/issues"
+  },
+  "keywords": [
+    "automatic-border-radius",
+    "corner-radius",
+    "parent-child-radius",
+    "concentric",
+    "nested-radius",
+    "css",
+    "typescript",
+    "design-system",
+    "dom"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "import": "./dist/dom.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts",
+    "test": "vitest run",
+    "test:browser": "npm run build && playwright test",
+    "test:pack": "npm run build && node scripts/pack-smoke.mjs",
+    "build:docs": "npm run build && node scripts/build-docs.mjs",
+    "benchmark": "npm run build && node scripts/benchmark.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  }
+}
