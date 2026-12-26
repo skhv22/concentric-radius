@@ -14,6 +14,7 @@ export interface RadiusController { refresh(element?: Element): void; disconnect
 type Root = Document | ShadowRoot | HTMLElement;
 const properties = ['border-top-left-radius','border-top-right-radius','border-bottom-right-radius','border-bottom-left-radius'] as const;
 const attribute = 'data-auto-radius';
+const minimumAttribute = 'data-radius-min';
 const owners = new WeakMap<HTMLElement, Registry>();
 const registries = new WeakMap<Root, Registry>();
 const html = (e: Element): e is HTMLElement => e.namespaceURI === 'http://www.w3.org/1999/xhtml' && 'style' in e;
@@ -101,7 +102,7 @@ class Registry {
       if (this.view.MutationObserver) {
         this.mutation=new this.view.MutationObserver(records=>this.mutate(records));
         // Observe the style root, including theme ancestors outside an HTMLElement scope.
-        this.mutation.observe(root.nodeType === 1 ? root.getRootNode() : root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','id',attribute,'data-radius-root','data-theme','data-state','data-color-scheme','hidden','dir']});
+        this.mutation.observe(root.nodeType === 1 ? root.getRootNode() : root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','id',attribute,minimumAttribute,'data-radius-root','data-theme','data-state','data-color-scheme','hidden','dir']});
       }
       this.view.addEventListener('resize',this.invalidate);
       this.doc.fonts?.addEventListener('loadingdone',this.invalidate);
@@ -221,7 +222,10 @@ class Registry {
         inset={left:target.rect.left-s.rect.left,right:s.rect.right-target.rect.right,top:target.rect.top-s.rect.top,bottom:s.rect.bottom-target.rect.bottom};
       }
       try {
-        const output=deriveRadii(r,s.size,target.size,inset,t.options.minRadius ?? 0);
+        const rawMinimum=e.getAttribute(minimumAttribute);
+        const minimum=rawMinimum===null ? t.options.minRadius ?? 0 : /^\s*(?:\d+(?:\.\d*)?|\.\d+)(?:px)?\s*$/.test(rawMinimum) ? Number(rawMinimum.trim().replace(/px$/,'')) : NaN;
+        if(!Number.isFinite(minimum)){report(t,'invalid data-radius-min; expected nonnegative CSS pixels');continue;}
+        const output=deriveRadii(r,s.size,target.size,inset,minimum);
         results.set(e,output);report(t);
       } catch {report(t,'invalid radius or inset geometry');}
     }
