@@ -51,3 +51,5 @@ See [CSS Backgrounds & Borders § overlapping curves](https://drafts.csswg.org/c
 ## Performance
 
 Run npm run benchmark. It measures elapsed time across initial registration and two animation frames for 10/100/500/1000 elements, including scheduling and layout. It is not a FPS, heap or isolated CPU benchmark. Record browser/host and repeat before comparing results.
+
+For the isolated Electron smoke, see the repository's fixtures/electron README. Run the fixture using the pinned Electron dependency; it is not installed by the library.
