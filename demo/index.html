@@ -4,92 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Concentric — Bootstrap demo and playground</title>
-  <meta name="description" content="Compare fixed and automatically derived border radii in real Bootstrap card layouts.">
-  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <title>Concentric — Interactive code playground</title>
+  <meta name="description" content="Edit HTML and CSS and see Concentric calculate nested border radii in a live Bootstrap preview.">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="editor.css">
 </head>
 <body>
-  <main class="site-shell showcase-shell">
+  <main class="editor-shell">
     <header class="site-header">
       <h1>Concentric</h1>
       <nav aria-label="Project"><a href="guide.html">Documentation</a><a href="https://github.com/skhv22/concentric-radius">GitHub</a></nav>
     </header>
-    <nav class="demo-nav" aria-label="Examples">
-      <a href="./" aria-current="page">Bootstrap demo</a><a href="playground.html">Playground</a><a href="lab.html">Geometry lab</a>
-    </nav>
-    <div class="example-heading">
-      <h2>Bootstrap account card</h2>
-      <p>Choose which Bootstrap components Concentric rounds automatically.</p>
+    <nav class="demo-nav" aria-label="Examples"><a href="./" aria-current="page">Playground</a><a href="lab.html">Geometry lab</a></nav>
+    <div class="editor-heading"><h2>Playground</h2><p>Edit the HTML, add Concentric attributes, and see the result as you type.</p></div>
+    <div class="editor-grid">
+      <section class="editor-pane" aria-labelledby="editor-label">
+        <div class="pane-toolbar"><h3 id="editor-label">HTML</h3><div class="toolbar-actions"><button type="button" id="reset">Reset</button><button type="button" id="copy">Copy</button><button type="button" class="primary" id="run">Run</button></div></div>
+        <textarea id="code" aria-labelledby="editor-label" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+        <div class="pane-footer"><span>Bootstrap 5 CSS is preloaded. Add CSS with <code>&lt;style&gt;</code>.</span></div>
+      </section>
+      <section class="preview-pane" aria-labelledby="preview-label">
+        <div class="pane-toolbar"><h3 id="preview-label">Preview</h3><label class="preview-toggle"><input type="checkbox" id="enabled" checked> Concentric</label></div>
+        <iframe id="preview" title="Live HTML preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+        <div class="pane-footer"><span id="preview-status" role="status">Ready</span><span>Scripts and external assets blocked</span></div>
+      </section>
     </div>
-    <div class="playground-layout">
-    <aside class="playground-controls" aria-label="Playground controls">
-      <h3>Layout</h3>
-      <div class="demo-controls">
-      <label for="radius">Outer radius <output id="radius-value" for="radius">48px</output><input id="radius" type="range" min="0" max="72" value="48"></label>
-      <label for="padding">Outer padding <output id="padding-value" for="padding">12px</output><input id="padding" type="range" min="0" max="32" value="12"></label>
-      <label for="card-padding">Inner card padding <output id="card-padding-value" for="card-padding">12px</output><input id="card-padding" type="range" min="0" max="32" value="12"></label>
-      <label for="offset">Left offset <output id="offset-value" for="offset">0px</output><input id="offset" type="range" min="0" max="28" value="0"></label>
-      <label for="minimum">Minimum radius <output id="minimum-value" for="minimum">8px</output><input id="minimum" type="range" min="0" max="24" value="8"></label>
-      <label for="mode">Mode<select id="mode"><option value="padding">Padding</option><option value="geometry">Geometry</option></select></label>
-      </div>
-      <fieldset class="target-controls">
-        <legend>Apply Concentric to</legend>
-        <label class="all-targets"><input id="target-all" type="checkbox" checked> All elements</label>
-        <label><input id="target-panel" type="checkbox" data-target="panel" checked> <span>Container <code>&lt;div&gt;</code></span></label>
-        <label><input id="target-form" type="checkbox" data-target="form" checked> <span>Form <code>&lt;form&gt;</code></span></label>
-        <label><input id="target-group" type="checkbox" data-target="group" checked> <span>Preferences <code>&lt;div&gt;</code></span></label>
-        <label><input id="target-input" type="checkbox" data-target="input" checked> <span>Text field <code>&lt;input&gt;</code></span></label>
-        <label><input id="target-button" type="checkbox" data-target="button" checked> <span>Button <code>&lt;button&gt;</code></span></label>
-      </fieldset>
-      <p class="reference-note">The outer frame is the reference radius. Set minimum radius to zero for strict geometry.</p>
-    </aside>
-    <div class="playground-preview">
-    <div class="comparison-grid" id="comparison">
-      <section class="comparison-column" aria-label="Fixed radii example"><h3>Original CSS</h3><div id="baseline"></div></section>
-      <section class="comparison-column" aria-label="Concentric example"><h3>With Concentric</h3><div id="derived"></div></section>
-    </div>
-    <table class="radius-table">
-      <caption>Computed border radii</caption>
-      <thead><tr><th scope="col">Element</th><th scope="col">Original</th><th scope="col">Concentric</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Container</th><td id="baseline-panel"></td><td id="derived-panel"></td></tr>
-        <tr><th scope="row">Form</th><td id="baseline-form"></td><td id="derived-form"></td></tr>
-        <tr><th scope="row">Preferences</th><td id="baseline-group"></td><td id="derived-group"></td></tr>
-        <tr><th scope="row">Text field</th><td id="baseline-input"></td><td id="derived-input"></td></tr>
-        <tr><th scope="row">Button</th><td id="baseline-button"></td><td id="derived-button"></td></tr>
-      </tbody>
-    </table>
-    <div class="code-toolbar demo-editor-link"><div><h3>Try the code yourself</h3><p>Open the current layout in the editable playground.</p></div><a class="action-link" id="edit-code" href="playground.html">Open in playground <span aria-hidden="true">→</span></a></div>
-    <p class="framework-note">Bootstrap's <code>.rounded-*</code> utilities use <code>!important</code>. Apply Concentric to elements without those overrides, as in this example.</p>
-    </div>
-    </div>
-    <template id="example-template">
-      <article class="card bg-body-secondary example-frame" style="border-radius:var(--demo-radius);padding:var(--demo-padding)" data-radius-root>
-        <div class="card bg-body example-surface bootstrap-surface" style="border-radius:var(--demo-radius);padding:var(--demo-card-padding);margin-left:var(--demo-offset)" data-demo-target="panel" data-radius-root>
-          <div class="card-body p-0">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <div class="rounded-circle bg-body-secondary d-flex align-items-center justify-content-center flex-shrink-0 fw-semibold" style="width:40px;height:40px;font-size:13px" aria-hidden="true">JD</div>
-              <div><h4 class="h6 mb-1">Jamie Davis</h4><p class="text-body-secondary small mb-0">Personal account</p></div>
-            </div>
-            <form class="border bg-body-tertiary example-form" style="border-radius:16px;padding:10px" data-demo-target="form" data-radius-root>
-              <label class="form-label w-100">Email address<input data-demo-target="input" type="email" class="form-control mt-1" style="border-radius:6px" value="jamie@example.com" autocomplete="off"></label>
-              <div class="card bg-body example-inner bootstrap-group" style="border-radius:14px" data-demo-target="group" data-radius-root>
-                <div class="card-body" style="padding:10px">
-                  <h5 class="h6 mb-2">Email preferences</h5>
-                  <label class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><span class="form-check-label">Product updates</span></label>
-                  <label class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox"><span class="form-check-label">Weekly summary</span></label>
-                </div>
-              </div>
-              <button type="reset" class="btn btn-outline-secondary w-100 mt-3 example-button" style="border-radius:6px" data-demo-target="button">Reset settings</button>
-            </form>
-          </div>
-        </div>
-      </article>
-    </template>
-    <noscript><p>Enable JavaScript to compare the live examples.</p></noscript>
+    <span id="copy-status" role="status" class="copy-status"></span>
+    <section class="cheatsheet" aria-labelledby="cheatsheet-title">
+      <h3 id="cheatsheet-title">Attribute reference</h3>
+      <dl>
+        <div><dt><code>data-auto-radius</code><button type="button" data-copy="data-auto-radius" aria-label="Copy data-auto-radius">Copy</button></dt><dd>Enable adaptive radius using the nearest rounded ancestor; exhausted corners fall back to original CSS.</dd></div>
+        <div><dt><code>data-auto-radius="padding"</code><button type="button" data-copy='data-auto-radius="padding"' aria-label="Copy padding attribute">Copy</button></dt><dd>Explicitly use contextual padding mode (the default).</dd></div>
+        <div><dt><code>data-auto-radius="geometry"</code><button type="button" data-copy='data-auto-radius="geometry"' aria-label="Copy geometry attribute">Copy</button></dt><dd>Calculate from measured edge distances, including margins and offsets.</dd></div>
+        <div><dt><code>data-radius-strategy="strict"</code><button type="button" data-copy='data-radius-strategy="strict"'>Copy</button></dt><dd>Use exact geometry, including square corners.</dd></div>
+        <div><dt><code>data-radius-strategy="preserve"</code><button type="button" data-copy='data-radius-strategy="preserve"'>Copy</button></dt><dd>Keep authored CSS radii.</dd></div>
+        <div><dt><code>data-radius-min="8"</code><button type="button" data-copy='data-radius-min="8"'>Copy</button></dt><dd>Optional minimum in CSS pixels.</dd></div>
+        <div><dt><code>data-radius-root</code><button type="button" data-copy="data-radius-root" aria-label="Copy data-radius-root">Copy</button></dt><dd>Mark an ancestor as the radius source, even if its radius is zero.</dd></div>
+        <div><dt><code>data-auto-radius="off"</code><button type="button" data-copy='data-auto-radius="off"' aria-label="Copy off attribute">Copy</button></dt><dd>Exclude an element from declarative discovery.</dd></div>
+      </dl>
+      <p class="editor-note">Avoid Bootstrap's <code>.rounded-*</code> utilities on Concentric targets: they use <code>!important</code>. <a href="guide.html">Full API and limitations</a></p>
+    </section>
   </main>
-  <script type="module" src="showcase.js"></script>
+  <script type="module" src="editor.js"></script>
 </body>
 </html>

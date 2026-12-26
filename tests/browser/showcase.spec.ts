@@ -1,60 +1,18 @@
 import {expect, test} from '@playwright/test';
 
-test('Bootstrap demo controls card padding, targets and opens matching editable HTML', async ({page}) => {
-  await page.emulateMedia({colorScheme:'dark'});
+test('Playground is the home page and legacy URLs redirect', async ({page}) => {
   await page.goto('/site/index.html');
-  const target = (key: string) => page.locator('#derived [data-demo-target="'+key+'"]');
-  const baseline = (key: string) => page.locator('#baseline [data-demo-target="'+key+'"]');
-  const radius = 'border-top-left-radius';
-  await expect(target('panel')).toHaveCSS('display','flex');
-  await expect(target('panel')).toHaveCSS(radius,'35px');
-  await expect(target('form')).toHaveCSS(radius,'22px');
-  await expect(target('input')).toHaveCSS(radius,'11px');
-  await expect(baseline('panel')).toHaveCSS(radius,'48px');
-  await expect(page.locator('.site-header nav')).toHaveCSS('display','flex');
-  await expect(target('panel')).toHaveCSS('background-color','rgb(33, 37, 41)');
-  await expect(target('panel')).toHaveCSS('color','rgb(237, 240, 245)');
-
-  await page.locator('#card-padding').fill('16');
-  await expect(target('panel')).toHaveCSS('padding-top','16px');
-  await expect(baseline('panel')).toHaveCSS('padding-top','16px');
-  await expect(target('panel')).toHaveCSS(radius,'35px');
-  await expect(target('form')).toHaveCSS(radius,'18px');
-  await expect(target('input')).toHaveCSS(radius,'7px');
-  await page.locator('#target-input').uncheck();
-  await expect(target('input')).toHaveCSS(radius,'6px');
-  await expect(target('button')).toHaveCSS(radius,'7px');
-  await expect(page.locator('#target-all')).toHaveJSProperty('indeterminate',true);
-
-  await page.locator('#offset').fill('8');
-  await page.locator('#mode').selectOption('geometry');
-  await expect(target('panel')).toHaveCSS(radius,'27px 35px');
-  await page.locator('#mode').selectOption('padding');
-  await expect(target('panel')).toHaveCSS(radius,'35px');
-  await page.locator('#target-all').check();
-  await page.locator('#target-all').uncheck();
-  await expect(page.locator('#derived [data-auto-radius]')).toHaveCount(0);
-  await expect(target('panel')).toHaveCSS(radius,'48px');
-  await expect(target('form')).toHaveCSS(radius,'16px');
-  await page.locator('#target-all').check();
-  await expect(target('form')).toHaveCSS(radius,'18px');
-  await page.locator('#target-input').uncheck();
-
-  await page.setViewportSize({width:390,height:844});
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.locator('#edit-code').click();
-  await expect(page.locator('#code')).toHaveValue(/padding:16px/);
-  const markup = await page.locator('#code').inputValue();
-  expect(markup.match(/data-auto-radius=/g)).toHaveLength(4);
-  expect(markup).not.toContain('data-demo-target');
-  expect(markup).not.toContain('--demo-');
-  const frame = page.frameLocator('#preview');
-  await expect(frame.locator('form')).toHaveCSS(radius,'18px');
-  await expect(frame.locator('input[type=email]')).toHaveCSS(radius,'6px');
+  await expect(page.locator('#code')).toBeVisible();
+  await expect(page.getByRole('navigation', {name:'Examples'}).getByRole('link')).toHaveCount(2);
+  for(const path of ['bootstrap.html','playground.html']){
+    await page.goto('/site/'+path);
+    await expect(page.locator('#code')).toBeVisible();
+    await expect(page).toHaveURL(/\/site\/$/);
+  }
 });
 
 test('code playground renders custom HTML and CSS safely, compares and resets', async ({page}) => {
-  await page.goto('/site/playground.html');
+  await page.goto('/site/index.html');
   const editor = page.locator('#code');
   const frame = page.frameLocator('#preview');
   const initial = await editor.inputValue();
