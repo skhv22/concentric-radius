@@ -4,13 +4,11 @@ Concentric is a framework-agnostic TypeScript utility for nested CSS border radi
 
 **Status:** development preview (0.1.0); not yet published on npm.
 
-| Repeated radius | Concentric radius |
-| --- | --- |
-| Parent 32px, child 32px | Parent 32px, child 20px at 12px inset |
+![Repeated radius compared with geometry-derived nested radius at a 20px inset](docs/images/radius-comparison.png)
 
 ## Quick start
 
-Until the first package release, clone this repository and run `npm ci && npm run build`. Import from the built ESM entry point (or install a locally packed tarball).
+Until the first package release, clone this repository and run `npm ci && npm run build`. Import from the built ESM entry point. To use it in another project, run `npm pack` here and `npm install /path/to/concentric-radius-0.1.0.tgz` there.
 
 ```html
 <div style="border-radius:24px;padding:12px">

@@ -11,7 +11,7 @@ const update=()=>{
   $('child').setAttribute('data-auto-radius',mode);
   $('inner').hidden=!$('nested').checked;
   controller.refresh();
-  $('snippet').textContent='<div style="border-radius:'+r+';padding:'+padding+'px;border:'+border+'px solid">\n  <div data-auto-radius="'+mode+'" style="margin-left:'+offset+'px'+($('transform').checked?';transform:rotate(5deg)':'')+'">'+($('nested').checked?'\n    <div data-auto-radius>Nested surface</div>\n  ':'')+'</div>\n</div>';
+  $('snippet').textContent='<div style="border-radius:'+r+';padding:'+padding+'px;border:'+border+'px solid">\n  <div data-auto-radius="'+mode+'" style="min-height:80px;margin-left:'+offset+'px'+($('transform').checked?';transform:rotate(5deg)':'')+'">'+($('nested').checked?'\n    <div data-auto-radius>Nested surface</div>\n  ':'Surface')+'</div>\n</div>';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     $('result').textContent=mode==='geometry'&&$('transform').checked?'Unsupported transformed geometry; previous radii preserved.':'Child top-left: '+getComputedStyle($('child')).borderTopLeftRadius;
   }));
