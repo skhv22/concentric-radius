@@ -4,6 +4,7 @@ export type RadiusMode = 'padding' | 'geometry';
 export type RadiusSource = 'nearest-rounded' | 'parent' | HTMLElement;
 export interface AutoRadiusOptions {
   mode?: RadiusMode;
+  strategy?: 'auto' | 'strict' | 'preserve';
   source?: RadiusSource;
   minRadius?: number;
   observe?: boolean;
@@ -14,6 +15,8 @@ export interface RadiusController { refresh(element?: Element): void; disconnect
 type Root = Document | ShadowRoot | HTMLElement;
 const properties = ['border-top-left-radius','border-top-right-radius','border-bottom-right-radius','border-bottom-left-radius'] as const;
 const attribute = 'data-auto-radius';
+const minimumAttribute = 'data-radius-min';
+const strategyAttribute = 'data-radius-strategy';
 const owners = new WeakMap<HTMLElement, Registry>();
 const registries = new WeakMap<Root, Registry>();
 const html = (e: Element): e is HTMLElement => e.namespaceURI === 'http://www.w3.org/1999/xhtml' && 'style' in e;
@@ -25,6 +28,7 @@ interface Target {
   element:HTMLElement;
   options:AutoRadiusOptions;
   authored:Inline[];
+  baseline?:Radii;
   written?:Inline[];
   expected?:Radii;
   blocked:boolean;
@@ -101,7 +105,7 @@ class Registry {
       if (this.view.MutationObserver) {
         this.mutation=new this.view.MutationObserver(records=>this.mutate(records));
         // Observe the style root, including theme ancestors outside an HTMLElement scope.
-        this.mutation.observe(root.nodeType === 1 ? root.getRootNode() : root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','id',attribute,'data-radius-root','data-theme','data-state','data-color-scheme','hidden','dir']});
+        this.mutation.observe(root.nodeType === 1 ? root.getRootNode() : root,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','id',attribute,minimumAttribute,strategyAttribute,'data-radius-root','data-theme','data-state','data-color-scheme','hidden','dir']});
       }
       this.view.addEventListener('resize',this.invalidate);
       this.doc.fonts?.addEventListener('loadingdone',this.invalidate);
@@ -198,6 +202,10 @@ class Registry {
       this.track(t,new Set([e,...chain]));
       const target=get(e);
       if(!target.box){report(t,'target has no single measurable box');continue;}
+      if(!t.written && target.radius)t.baseline=target.radius;
+      const strategy=e.getAttribute(strategyAttribute) ?? t.options.strategy ?? 'auto';
+      if(strategy==='preserve'){disabled.push(t);continue;}
+      if(strategy!=='auto' && strategy!=='strict'){report(t,'invalid radius strategy');continue;}
       if(target.cascade || t.authored.some(v=>v.priority==='important')){report(t,'radius cascade conflict');continue;}
       if(t.written&&t.expected&&target.radius&&corners.some(k=>Math.abs(target.radius![k].x-t.expected![k].x)>0.05||Math.abs(target.radius![k].y-t.expected![k].y)>0.05)){report(t,'computed radius differs from owned inline value (cascade conflict)');continue;}
       const configured=t.options.source ?? 'nearest-rounded';
@@ -221,8 +229,20 @@ class Registry {
         inset={left:target.rect.left-s.rect.left,right:s.rect.right-target.rect.right,top:target.rect.top-s.rect.top,bottom:s.rect.bottom-target.rect.bottom};
       }
       try {
-        const output=deriveRadii(r,s.size,target.size,inset,t.options.minRadius ?? 0);
-        results.set(e,output);report(t);
+        const rawMinimum=e.getAttribute(minimumAttribute);
+        const minimum=rawMinimum===null ? t.options.minRadius ?? 0 : /^\s*(?:\d+(?:\.\d*)?|\.\d+)(?:px)?\s*$/.test(rawMinimum) ? Number(rawMinimum.trim().replace(/px$/,'')) : NaN;
+        if(!Number.isFinite(minimum)){report(t,'invalid data-radius-min; expected nonnegative CSS pixels');continue;}
+        const output=deriveRadii(r,s.size,target.size,inset,minimum);
+        if(strategy==='auto' && t.baseline){
+          const strict=deriveRadii(r,s.size,target.size,inset);
+          for(const k of corners){
+            if(strict[k].x===0 || strict[k].y===0){
+              const original=t.baseline[k];
+              output[k]={x:Math.max(minimum,original.x),y:Math.max(minimum,original.y)};
+            }
+          }
+        }
+        results.set(e,normalizeRadii(output,target.size));report(t);
       } catch {report(t,'invalid radius or inset geometry');}
     }
     // All layout reads above; writes occur only here.

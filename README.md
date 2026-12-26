@@ -21,6 +21,7 @@ Until the first package release, clone this repository and run `npm ci && npm ru
 </script>
 ```
 
+- **Adaptive strategy** (default): restores original CSS corners when the geometric radius is exhausted. Use `data-radius-strategy="strict"` for exact derivation or `data-radius-strategy="preserve"` to retain authored CSS.
 - **Padding** (default): subtracts source border and padding per edge. A contextual rule, even for controls far from a corner.
 - **Geometry**: `data-auto-radius="geometry"` subtracts measured border-box edge distances. Requires contained, untransformed, single-box geometry.
 - Both modes resolve four physical elliptical corners, percentages and simple linear `calc()`, with CSS overlap normalization.
