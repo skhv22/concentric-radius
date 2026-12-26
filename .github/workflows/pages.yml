@@ -1,10 +1,22 @@
 name: Documentation
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'demo/**'
+      - 'docs/**'
+      - 'src/**'
+      - 'scripts/build-docs.mjs'
+      - 'package*.json'
+      - '.github/workflows/pages.yml'
 permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   deploy:
     environment:
@@ -18,8 +30,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build:docs
       - uses: actions/configure-pages@v5
+        id: pages
+      - run: npm run build:docs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

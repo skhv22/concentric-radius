@@ -15,9 +15,9 @@ ESM-only entries with TypeScript declarations; optional React peer, zero core/ru
 Research on 2026-12-26: CSSWG issue 7707, CSS border overlap spec, MDN rectangle and observer docs, npm trusted publishing docs. Tailwind-centric alternatives include tailwindcss-concentric and Ariakit's frame utilities; their APIs are not the same as DOM geometry measurement. No superiority or search ranking claim.
 
 ## Repository setup (maintainer)
-The GitHub connector can write branches and files but does not expose settings mutation. Set description to:
+The repository description is configured:
 A geometry-driven CSS border radius engine for modern UI and design systems. Automatically calculates concentric and nested corner radii from parent geometry, padding, borders, and spacing. Reactive, framework-agnostic, and built with TypeScript.
 
-Topics: border-radius, concentric-radius, nested-border-radius, css, typescript, design-system, ui, frontend, react, dom, web-development, responsive-design.
+Topics configured: border-radius, concentric-radius, nested-border-radius, css, typescript, design-system, ui, frontend, react, dom-manipulation, web-development, responsive-design.
 
-Enable Pages using GitHub Actions and dispatch the Documentation workflow. Once the deployed URL is confirmed add canonical URL, sitemap and robots configuration. Configure the npm environment with a reviewer and npm trusted publisher for skhv22/concentric-radius, workflow release.yml, environment npm; bootstrap the package on npm if needed before using OIDC. Dispatch publication on a matching version tag only after acceptance. No tag or publication has been performed.
+Pages uses GitHub Actions; the Documentation workflow deploys on changes to source/docs and is manually dispatchable. configure-pages provides the actual base URL for canonical URLs, sitemap and robots configuration. Configure the npm environment with a reviewer and npm trusted publisher for skhv22/concentric-radius, workflow release.yml, environment npm; bootstrap the package on npm if needed before using OIDC. Dispatch publication on a matching version tag only after acceptance. No tag or publication has been performed.
