@@ -28,6 +28,6 @@ Until the first package release, clone this repository and run `npm ci && npm ru
 
 Use `startAutoRadius(root, options)` for declarative discovery, `attachAutoRadius(element, options)` for an individual element, or `useAutoRadius(options)` from the optional React entry point. The pure `core` entry point has no DOM dependency.
 
-[Bootstrap demo](https://skhv22.github.io/concentric-radius/) · [Editable playground](https://skhv22.github.io/concentric-radius/playground.html) · [Geometry lab](https://skhv22.github.io/concentric-radius/lab.html) · [Guide and API](docs/guide.md) · [Architecture](docs/architecture.md) · [Acceptance evidence](docs/acceptance.md) · [Contribution guide](CONTRIBUTING.md)
+[Interactive playground](https://skhv22.github.io/concentric-radius/) · [Geometry lab](https://skhv22.github.io/concentric-radius/lab.html) · [Guide and API](docs/guide.md) · [Architecture](docs/architecture.md) · [Acceptance evidence](docs/acceptance.md) · [Contribution guide](CONTRIBUTING.md)
 
 Run `npm run build:docs` to build the interactive demo and static docs into `site/`. Browser support is subject to the acceptance matrix; see the guide for limitations. MIT licensed.

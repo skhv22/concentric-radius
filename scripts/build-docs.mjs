@@ -25,21 +25,24 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<
 if(process.env.SITE_URL){
   const base=new URL(process.env.SITE_URL.replace(/\/$/,'')+'/');
   if(base.protocol!=='https:')throw Error('SITE_URL must use HTTPS');
-  const pages=['index.html','playground.html','lab.html','guide.html'];
+  const pages=['index.html','lab.html','guide.html'];
   for(const name of pages){
     const canonical=new URL(name==='index.html'?'./':name,base).href;
     const path='site/'+name;
     const markup=await readFile(path,'utf8');
     await writeFile(path,markup.replace('</title>','</title><link rel="canonical" href="'+escape(canonical)+'"><meta property="og:url" content="'+escape(canonical)+'">'));
   }
-  const legacy=await readFile('site/bootstrap.html','utf8');
-  await writeFile('site/bootstrap.html',legacy.replace('</title>','</title><link rel="canonical" href="'+escape(base.href)+'">'));
+  for(const name of ['bootstrap.html','playground.html']){
+    const path='site/'+name;
+    const legacy=await readFile(path,'utf8');
+    await writeFile(path,legacy.replace('</title>','</title><link rel="canonical" href="'+escape(base.href)+'">'));
+  }
   await writeFile('site/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(name=>'<url><loc>'+escape(new URL(name==='index.html'?'./':name,base).href)+'</loc></url>').join('')+'</urlset>\n');
   await writeFile('site/robots.txt','User-agent: *\nAllow: /\nSitemap: '+new URL('sitemap.xml',base).href+'\n');
 }
 // HTML and assets must stay in sync even when a browser or CDN caches an older deployment.
 const assets=new Map();
-for(const name of ['style.css','showcase.css','showcase.js','demo.js','editor.css','editor.js']){
+for(const name of ['style.css','demo.js','editor.css','editor.js']){
   const content=await readFile('site/'+name);
   const extension=extname(name);
   const hashed=name.slice(0,-extension.length)+'.'+createHash('sha256').update(content).digest('hex').slice(0,12)+extension;
