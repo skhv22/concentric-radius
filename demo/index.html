@@ -1,14 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Concentric — Nested CSS border radius playground</title><meta name="description" content="Explore contextual and geometry-based nested border radii with the Concentric TypeScript engine."><meta property="og:title" content="Concentric — Nested CSS border radius playground"><meta property="og:description" content="Explore contextual and geometry-based nested border radii."><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Concentric","codeRepository":"https://github.com/skhv22/concentric-radius","programmingLanguage":"TypeScript","license":"https://opensource.org/license/mit","version":"0.1.0"}</script><link rel="stylesheet" href="style.css"></head>
-<body><main><header><div><h1>Concentric</h1><p>Explore how nested corners respond to their parent surface.</p></div><nav><a href="guide.html">Documentation</a> · <a href="https://github.com/skhv22/concentric-radius">GitHub</a></nav></header>
-<div class="layout"><section class="controls" aria-label="Corner controls">
-<label>Mode <select id="mode"><option value="padding">Contextual padding</option><option value="geometry">Measured geometry</option></select></label>
-<label>Parent radius <output id="radius-value">40</output><input id="radius" type="range" min="0" max="100" value="40"></label>
-<label>Radius unit <select id="unit"><option>px</option><option>%</option></select></label>
-<label>Padding <output id="padding-value">16</output><input id="padding" type="range" min="0" max="40" value="16"></label>
-<label>Border <output id="border-value">2</output><input id="border" type="range" min="0" max="12" value="2"></label>
-<label>Child offset <output id="offset-value">0</output><input id="offset" type="range" min="0" max="35" value="0"></label>
-<label><input id="asym" type="checkbox"> Asymmetric corners</label>
-<label><input id="nested" type="checkbox"> Nested surface</label>
-<label><input id="transform" type="checkbox"> Unsupported geometry (rotation)</label>
-</section><section aria-label="Live preview"><div class="stage"><div id="parent"><div id="child" data-auto-radius><div id="inner" data-auto-radius hidden>Nested surface</div></div></div></div><p id="result" aria-live="polite"></p><pre id="snippet"></pre><button id="copy">Copy markup</button><span id="copy-status" role="status"></span></section></div></main><script type="module" src="demo.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concentric — Nested radius playground</title>
+  <meta name="description" content="Compare fixed and automatic nested border radii in realistic plain HTML and Bootstrap interfaces.">
+  <meta property="og:title" content="Concentric — Nested radius playground">
+  <meta property="og:description" content="See automatic nested corner radii in real UI layouts.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Concentric","codeRepository":"https://github.com/skhv22/concentric-radius","programmingLanguage":"TypeScript","license":"https://opensource.org/license/mit","version":"0.1.0"}</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+  <main class="site-shell">
+    <header class="site-header">
+      <h1>Concentric</h1>
+      <nav aria-label="Project"><a href="guide.html">Documentation</a><a href="https://github.com/skhv22/concentric-radius">GitHub</a></nav>
+    </header>
+    <nav class="demo-nav" aria-label="Examples">
+      <a href="./index.html" aria-current="page">Plain HTML</a><a href="bootstrap.html">Bootstrap</a><a href="lab.html">Geometry lab</a>
+    </nav>
+    <div class="example-heading">
+      <h2>Workspace settings</h2>
+      <p>Identical HTML and spacing. Concentric adjusts the nested surfaces instead of repeating a fixed radius.</p>
+    </div>
+    <section class="demo-controls" aria-label="Example controls">
+      <label for="radius">Outer radius <output id="radius-value" for="radius">36px</output><input id="radius" type="range" min="0" max="60" value="36"></label>
+      <label for="padding">Outer padding <output id="padding-value" for="padding">16px</output><input id="padding" type="range" min="0" max="32" value="16"></label>
+      <label for="mode">Mode<select id="mode"><option value="padding">Padding</option><option value="geometry">Geometry</option></select></label>
+    </section>
+    <div class="comparison-grid" id="comparison">
+      <section class="comparison-column" aria-label="Fixed radii example"><h3>Fixed radii</h3><div id="baseline"></div><p class="values" id="baseline-values" aria-live="polite"></p></section>
+      <section class="comparison-column" aria-label="Concentric example"><h3>With Concentric</h3><div id="derived"></div><p class="values" id="derived-values" aria-live="polite"></p></section>
+    </div>
+    <details class="markup-details"><summary>HTML example</summary><div class="code-toolbar"><p>Relevant markup from the live example. Styles are in <a href="showcase.css">showcase.css</a>.</p><button id="copy" type="button">Copy HTML</button></div><pre id="snippet"></pre><span id="copy-status" role="status"></span></details>
+    <template id="example-template">
+      <article class="example-frame settings-frame" data-radius-root>
+        <div class="example-surface settings-surface" data-demo-target="panel" data-radius-root>
+          <div class="component-heading">
+            <h4>Workspace</h4>
+            <p>Manage your project preferences.</p>
+          </div>
+          <label class="workspace-field">Workspace name<input type="text" value="Studio" autocomplete="off"></label>
+          <div class="example-inner settings-group" data-demo-target="group" data-radius-root>
+            <label class="setting-row"><span><strong>Auto backup</strong><small>Save a copy of your work.</small></span><input type="checkbox" checked></label>
+            <label class="setting-row"><span><strong>Notifications</strong><small>Project activity updates.</small></span><input type="checkbox"></label>
+          </div>
+        </div>
+      </article>
+    </template>
+    <noscript><p>Enable JavaScript to compare the live examples.</p></noscript>
+  </main>
+  <script type="module" src="showcase.js"></script>
+</body>
+</html>
