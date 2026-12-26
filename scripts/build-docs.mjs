@@ -1,5 +1,6 @@
 import {access,cp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
-import {resolve,dirname} from 'node:path';
+import {resolve,dirname,extname} from 'node:path';
+import {createHash} from 'node:crypto';
 import {marked} from 'marked';
 await rm('site',{recursive:true,force:true});
 await mkdir('site',{recursive:true});
@@ -25,9 +26,19 @@ if(process.env.SITE_URL){
   await writeFile('site/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(name=>'<url><loc>'+escape(new URL(name==='index.html'?'./':name,base).href)+'</loc></url>').join('')+'</urlset>\n');
   await writeFile('site/robots.txt','User-agent: *\nAllow: /\nSitemap: '+new URL('sitemap.xml',base).href+'\n');
 }
+// HTML and assets must stay in sync even when a browser or CDN caches an older deployment.
+const assets=new Map();
+for(const name of ['style.css','showcase.css','showcase.js','demo.js']){
+  const content=await readFile('site/'+name);
+  const extension=extname(name);
+  const hashed=name.slice(0,-extension.length)+'.'+createHash('sha256').update(content).digest('hex').slice(0,12)+extension;
+  await writeFile('site/'+hashed,content);
+  assets.set(name,hashed);
+}
 for(const name of ['index.html','bootstrap.html','lab.html','guide.html']){
   const path='site/'+name;
-  const markup=await readFile(path,'utf8');
+  const markup=(await readFile(path,'utf8')).replace(/(href|src)="([^"]+)"/g,(match,attribute,url)=>assets.has(url)?attribute+'="'+assets.get(url)+'"':match);
+  await writeFile(path,markup);
   for(const [,url] of markup.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(/^(?:https?:|#|mailto:)/.test(url))continue;
     await access(resolve(dirname(path),url));
