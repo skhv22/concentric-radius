@@ -1,0 +1,32 @@
+.editor-shell { max-width: 1280px; }
+.editor-heading { margin-bottom: 24px; }
+.editor-heading h2 { font-size: 30px; letter-spacing: -.035em; line-height: 1.2; margin: 0 0 6px; }
+.editor-heading p { color: var(--muted); font-size: 15px; margin: 0; }
+.editor-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.editor-pane, .preview-pane { min-width: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.pane-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 54px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.pane-toolbar h3 { margin: 0; font-size: 14px; font-weight: 650; }
+.toolbar-actions { display: flex; align-items: center; gap: 6px; }
+.toolbar-actions button, .cheatsheet button { font-size: 13px; padding: 6px 11px; }
+.toolbar-actions .primary { color: var(--page); background: var(--ink); border-color: var(--ink); font-weight: 600; }
+.toolbar-actions button:hover, .cheatsheet button:hover { border-color: var(--accent); }
+#code { display: block; width: 100%; height: 480px; resize: none; border: 0; padding: 18px; background: var(--panel); color: var(--ink); font: 13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; }
+#code:focus-visible { outline-offset: -2px; }
+#preview { display: block; width: 100%; height: 480px; border: 0; background: var(--surface); }
+.preview-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 550; cursor: pointer; }
+.preview-toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+.pane-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); min-height: 42px; }
+.copy-status { display: block; color: var(--muted); font-size: 13px; min-height: 20px; margin-top: 6px; }
+.cheatsheet { margin-top: 16px; }
+.cheatsheet h3 { font-size: 17px; font-weight: 650; margin: 0 0 10px; }
+.cheatsheet dl { margin: 0; border-top: 1px solid var(--line); }
+.cheatsheet dl > div { display: grid; grid-template-columns: minmax(0,340px) minmax(0,1fr); align-items: center; gap: 24px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.cheatsheet dt { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.cheatsheet code { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.cheatsheet dd { margin: 0; font-size: 14px; color: var(--muted); }
+.editor-note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+@media (max-width: 800px) {
+  .editor-grid { grid-template-columns: minmax(0,1fr); }
+  #code, #preview { height: 380px; }
+  .cheatsheet dl > div { grid-template-columns: minmax(0,1fr); gap: 5px; }
+}
