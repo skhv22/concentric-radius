@@ -3,12 +3,16 @@
 <body><main class="site-shell"><header class="site-header"><div><h1>Concentric</h1></div><nav aria-label="Project"><a href="guide.html">Documentation</a><a href="https://github.com/skhv22/concentric-radius">GitHub</a></nav></header>
 <nav class="demo-nav" aria-label="Examples"><a href="./">Bootstrap demo</a><a href="playground.html">Playground</a><a href="lab.html" aria-current="page">Geometry lab</a></nav><h2 class="section-title">Geometry lab</h2><div class="layout"><section class="controls" aria-label="Corner controls">
 <label>Mode <select id="mode"><option value="padding">Contextual padding</option><option value="geometry">Measured geometry</option></select></label>
+<label>Strategy <select id="strategy"><option value="auto">Adaptive (default)</option><option value="strict">Strict</option><option value="preserve">Preserve CSS</option></select></label>
+<label>Minimum radius <output id="minimum-value">0px</output><input id="minimum" type="range" min="0" max="40" value="0"></label>
+<label>Child CSS radius <output id="authored-value">16px</output><input id="authored" type="range" min="0" max="48" value="16"></label>
+<label>Child padding <output id="child-padding-value">12px</output><input id="child-padding" type="range" min="0" max="48" value="12"></label>
 <label>Parent radius <output id="radius-value">40</output><input id="radius" type="range" min="0" max="100" value="40"></label>
 <label>Radius unit <select id="unit"><option>px</option><option>%</option></select></label>
-<label>Padding <output id="padding-value">16</output><input id="padding" type="range" min="0" max="40" value="16"></label>
+<label>Padding <output id="padding-value">16</output><input id="padding" type="range" min="0" max="110" value="16"></label>
 <label>Border <output id="border-value">2</output><input id="border" type="range" min="0" max="12" value="2"></label>
 <label>Child offset <output id="offset-value">0</output><input id="offset" type="range" min="0" max="35" value="0"></label>
 <label><input id="asym" type="checkbox"> Asymmetric corners</label>
 <label><input id="nested" type="checkbox"> Nested surface</label>
 <label><input id="transform" type="checkbox"> Unsupported geometry (rotation)</label>
-</section><section aria-label="Live preview"><div class="stage"><div id="parent"><div id="child" data-auto-radius><div id="inner" data-auto-radius hidden>Nested surface</div></div></div></div><p id="result" aria-live="polite"></p><pre id="snippet"></pre><button id="copy">Copy markup</button><span id="copy-status" role="status"></span></section></div></main><script type="module" src="demo.js"></script></body></html>
+</section><section aria-label="Live preview"><div class="stage"><div id="parent"><div id="child" data-auto-radius><div id="inner" data-auto-radius hidden>Nested surface</div></div></div></div><p id="result" aria-live="polite"></p><table class="lab-values"><caption>Computed corner radii (horizontal / vertical)</caption><thead><tr><th>Corner</th><th>Parent</th><th>Child</th><th>Nested</th></tr></thead><tbody id="corner-values"></tbody></table><pre id="snippet"></pre><button id="copy">Copy markup</button><span id="copy-status" role="status"></span></section></div></main><script type="module" src="demo.js"></script></body></html>
