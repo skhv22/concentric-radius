@@ -31,6 +31,7 @@
       <label for="padding">Outer padding <output id="padding-value" for="padding">12px</output><input id="padding" type="range" min="0" max="32" value="12"></label>
       <label for="card-padding">Inner card padding <output id="card-padding-value" for="card-padding">12px</output><input id="card-padding" type="range" min="0" max="32" value="12"></label>
       <label for="offset">Left offset <output id="offset-value" for="offset">0px</output><input id="offset" type="range" min="0" max="28" value="0"></label>
+      <label for="minimum">Minimum radius <output id="minimum-value" for="minimum">8px</output><input id="minimum" type="range" min="0" max="24" value="8"></label>
       <label for="mode">Mode<select id="mode"><option value="padding">Padding</option><option value="geometry">Geometry</option></select></label>
       </div>
       <fieldset class="target-controls">
@@ -42,7 +43,7 @@
         <label><input id="target-input" type="checkbox" data-target="input" checked> <span>Text field <code>&lt;input&gt;</code></span></label>
         <label><input id="target-button" type="checkbox" data-target="button" checked> <span>Button <code>&lt;button&gt;</code></span></label>
       </fieldset>
-      <p class="reference-note">The outer frame is the reference radius.</p>
+      <p class="reference-note">The outer frame is the reference radius. Set minimum radius to zero for strict geometry.</p>
     </aside>
     <div class="playground-preview">
     <div class="comparison-grid" id="comparison">
